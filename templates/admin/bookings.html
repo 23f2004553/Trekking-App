@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-journal-check"></i> Complete Booking Records</h3>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Booking ID</th>
+            <th>Trekker</th>
+            <th>Trek Name</th>
+            <th>Booking Date</th>
+            <th>Payment Status</th>
+            <th>Booking Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+            <tr>
+              <td>#{{ b.id }}</td>
+              <td><strong>{{ b.user.username if b.user else 'Unknown' }}</strong></td>
+              <td>{{ b.trek.name if b.trek else 'Deleted Trek' }}</td>
+              <td>{{ b.booking_date.strftime('%Y-%m-%d %H:%M') if b.booking_date else 'N/A' }}</td>
+              <td><span class="badge bg-success">{{ b.payment_status }}</span></td>
+              <td>
+                <span class="badge bg-{{ 'success' if b.status == 'Booked' else ('secondary' if b.status == 'Completed' else 'danger') }}">{{ b.status }}</span>
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="6" class="text-center py-4 text-muted">No booking records found.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

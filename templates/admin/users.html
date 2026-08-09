@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-people"></i> Registered Trekkers (Users)</h3>
+</div>
+
+<form method="GET" action="{{ url_for('admin.users') }}" class="row g-2 mb-4">
+  <div class="col-md-9">
+    <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search user by username or ID...">
+  </div>
+  <div class="col-md-3">
+    <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i> Search</button>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Total Bookings</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users_list %}
+            <tr>
+              <td>{{ user.id }}</td>
+              <td><strong>{{ user.username }}</strong></td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.bookings | length }}</td>
+              <td>
+                <span class="badge bg-{{ 'success' if user.status == 'active' else 'danger' }}">{{ user.status | capitalize }}</span>
+              </td>
+              <td>
+                <form method="POST" action="{{ url_for('admin.toggle_user_status', user_id=user.id) }}" class="d-inline" onsubmit="return confirm('Change status for this user?');">
+                  {% if user.status == 'active' %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-slash-circle"></i> Blacklist</button>
+                  {% else %}
+                    <button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-check-circle"></i> Activate</button>
+                  {% endif %}
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="6" class="text-center py-4 text-muted">No trekkers found.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

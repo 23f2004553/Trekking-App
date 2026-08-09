@@ -1,0 +1,89 @@
+:root {
+  --primary-color: #2e7d32;
+  --primary-hover: #1b5e20;
+  --bg-gradient: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.btn-success {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-success:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.auth-card {
+  max-width: 450px;
+  margin: 40px auto;
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.auth-header {
+  background: var(--bg-gradient);
+  color: #ffffff;
+  padding: 25px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.stats-card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease-in-out;
+}
+
+.stats-card:hover {
+  transform: translateY(-4px);
+}
+
+.trek-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  height: 100%;
+}
+
+.badge-difficulty-easy {
+  background-color: #2e7d32;
+  color: white;
+}
+
+.badge-difficulty-moderate {
+  background-color: #ed6c02;
+  color: white;
+}
+
+.badge-difficulty-hard {
+  background-color: #d32f2f;
+  color: white;
+}
+
+footer {
+  margin-top: auto;
+  background-color: #1e293b;
+  color: #94a3b8;
+}

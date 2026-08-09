@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3><i class="bi bi-person-badge"></i> Manage Trek Staff</h3>
+</div>
+
+<form method="GET" action="{{ url_for('admin.staff') }}" class="row g-2 mb-4">
+  <div class="col-md-9">
+    <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search staff by name or ID...">
+  </div>
+  <div class="col-md-3">
+    <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i> Search</button>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Staff ID</th>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Contact Details</th>
+            <th>Assigned Treks</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for staff in staff_list %}
+            <tr>
+              <td>{{ staff.id }}</td>
+              <td><strong>{{ staff.name }}</strong></td>
+              <td>{{ staff.user.username if staff.user else 'N/A' }}</td>
+              <td>{{ staff.contact_details or 'N/A' }}</td>
+              <td>
+                {% if staff.assigned_treks %}
+                  {% for trek in staff.assigned_treks %}
+                    <span class="badge bg-secondary mb-1">{{ trek.name }}</span>
+                  {% endfor %}
+                {% else %}
+                  <span class="text-muted">None</span>
+                {% endif %}
+              </td>
+              <td>
+                <span class="badge bg-{{ 'success' if staff.status == 'approved' else ('warning' if staff.status == 'pending' else 'danger') }}">{{ staff.status | capitalize }}</span>
+              </td>
+              <td>
+                {% if staff.status == 'pending' %}
+                  <form method="POST" action="{{ url_for('admin.approve_staff', staff_id=staff.id) }}" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check-circle"></i> Approve</button>
+                  </form>
+                {% endif %}
+                {% if staff.status != 'blacklisted' %}
+                  <form method="POST" action="{{ url_for('admin.blacklist_staff', staff_id=staff.id) }}" class="d-inline" onsubmit="return confirm('Blacklist this staff member?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-slash-circle"></i> Blacklist</button>
+                  </form>
+                {% else %}
+                  <form method="POST" action="{{ url_for('admin.approve_staff', staff_id=staff.id) }}" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-unlock"></i> Unblacklist</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="7" class="text-center py-4 text-muted">No staff records found.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
